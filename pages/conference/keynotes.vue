@@ -146,7 +146,10 @@ export default {
     async asyncData({ store, app, payload }) {
         if (payload) return { keynotesData: payload }
         await store.dispatch('$getKeynotesData')
-        const keynotesData = store.state.keynotesData.map((keynote) => ({
+        const keynotes = Array.isArray(store.state.keynotesData)
+            ? store.state.keynotesData
+            : []
+        const keynotesData = keynotes.map((keynote) => ({
             ...keynote,
             id: app.$makeId(),
         }))

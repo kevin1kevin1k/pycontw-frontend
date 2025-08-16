@@ -70,8 +70,12 @@ export const actions = {
         commit('setSchedulesData', data)
     },
     async $getKeynotesData({ commit }) {
-        const keynoteList = await this.$http.$get('/api/events/keynotes/')
-        commit('setKeynotesData', keynoteList)
+        try {
+            const keynoteList = await this.$http.$get('/api/events/keynotes/')
+            commit('setKeynotesData', keynoteList)
+        } catch (error) {
+            commit('setKeynotesData', [])
+        }
     },
     async $verifyAttendee({ commit }, payload = { token: '' }) {
         const youtubeInfo = await this.$http.$post(

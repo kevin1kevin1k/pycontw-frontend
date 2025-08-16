@@ -251,6 +251,7 @@ export default {
 
 .keynote_tab {
     @apply whitespace-pre-line pb-4;
+    word-break: break-word;
 }
 
 .keynote__slido,

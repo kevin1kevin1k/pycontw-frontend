@@ -346,7 +346,8 @@ export default {
     @apply my-10 mb-4 w-full md:mb-8;
 }
 .speech__tabBox {
-    @apply mb-6 break-words;
+    @apply mb-6;
+    word-break: break-word;
 }
 .speech__tabParagraphTitle {
     @apply my-auto mr-8 whitespace-nowrap font-serif font-bold text-pink-700;
